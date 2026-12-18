@@ -1,0 +1,47 @@
+{
+  "name": "uscraper",
+  "version": "0.2.0",
+  "description": "Official TypeScript/JavaScript SDK for the uScraper web extraction API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/test/client.test.js"
+  },
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "keywords": [
+    "web-scraping",
+    "extraction",
+    "uscraper",
+    "rag",
+    "llm",
+    "markdown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uscraper/uscraper-sdk-ts.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
