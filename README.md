@@ -10,28 +10,48 @@ errors and honest credit metering.
 npm install uscraper
 ```
 
-Until registry publication completes, install from the GitHub release artifact
-(see [releases](https://github.com/uscraper/uscraper-js/releases)).
-
 ## Quick start
 
 ```typescript
-import { UscraperClient } from 'uscraper';
+import { Uscraper } from 'uscraper';
 
-const client = new UscraperClient({ apiKey: process.env.USCRAPER_API_KEY! });
+// the API key is the first constructor argument
+const client = new Uscraper(process.env.USCRAPER_API_KEY!);
 
-const result = await client.scrape({
-  urls: ['https://example.com'],
+// scrape(urls, options) — urls first, extraction options second
+const result = await client.scrape(['https://example.com'], {
   extract: { extraction: { presets: ['uscraper.preset.markdown'] } },
+  wait: 30, // seconds; 202 responses mean poll with client.job(id)
 });
+
+// iterate datasets with automatic cursor pagination
+for await (const dataset of client.listDatasets()) {
+  console.log(dataset.id, dataset.name);
+}
 ```
 
 Get an API key at [uscraper.com](https://uscraper.com/register) — the free plan
 includes 1,000 recurring monthly credits, no card required.
 
-## Documentation
+## Error handling
 
-Full API reference: https://uscraper.com/developers
+```typescript
+import { Uscraper, AuthenticationError, RateLimitError } from 'uscraper';
+
+try {
+  await client.scrape(['https://example.com'], { extract: { /* … */ } });
+} catch (err) {
+  if (err instanceof RateLimitError) {
+    // inspect err.retryAfter / err.limit / err.remaining
+  }
+}
+```
+
+## Links
+
+- Documentation: https://uscraper.com/developers
+- OpenAPI specification: https://uscraper.com/openapi.yaml
+- Issues: https://github.com/uscraper/uscraper-js/issues
 
 ## Licence
 

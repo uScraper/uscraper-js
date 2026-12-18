@@ -1,6 +1,6 @@
 {
   "name": "uscraper",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official TypeScript/JavaScript SDK for the uScraper web extraction API",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,8 +12,9 @@
     }
   },
   "scripts": {
-    "build": "tsc",
-    "test": "node --test dist/test/client.test.js"
+    "build": "rm -rf dist && tsc",
+    "test": "rm -rf dist-test && tsc -p tsconfig.test.json && node --test dist-test/test/client.test.js",
+    "prepublishOnly": "rm -rf dist dist-test && tsc"
   },
   "license": "MIT",
   "private": false,
@@ -21,8 +22,8 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "typescript": "^5.5.0",
-    "@types/node": "^20.0.0"
+    "@types/node": "^20.0.0",
+    "typescript": "^5.9.3"
   },
   "keywords": [
     "web-scraping",
@@ -34,14 +35,18 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/uscraper/uscraper-sdk-ts.git"
+    "url": "git+https://github.com/uscraper/uscraper-js.git"
   },
   "publishConfig": {
     "access": "public"
   },
   "files": [
     "dist",
-    "README.md",
-    "LICENSE"
-  ]
+    "LICENSE",
+    "README.md"
+  ],
+  "homepage": "https://uscraper.com/",
+  "bugs": {
+    "url": "https://github.com/uscraper/uscraper-js/issues"
+  }
 }
