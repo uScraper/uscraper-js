@@ -1,7 +1,7 @@
 /** Browser capture quickstart — screenshots and PDFs through the isolated
  *  rendering pipeline.
  *
- *  cd sdks/typescript && npm install && npm run build
+ *  from the SDK repository root: npm install && npm run build
  *  export USCRAPER_API_KEY=uc_...
  *  node examples/capture.mjs
  *

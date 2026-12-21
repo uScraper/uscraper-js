@@ -1,6 +1,6 @@
 /** Quickstart — first extraction in five lines.
  *
- *  cd sdks/typescript && npm install && npm run build
+ *  from the SDK repository root: npm install && npm run build
  *  export USCRAPER_API_KEY=uc_...
  *  node examples/quickstart.mjs
  */
