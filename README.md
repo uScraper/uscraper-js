@@ -20,18 +20,37 @@ const client = new Uscraper(process.env.USCRAPER_API_KEY!);
 
 // scrape(urls, options) — urls first, extraction options second
 const result = await client.scrape(['https://example.com'], {
-  extract: { extraction: { presets: ['uscraper.preset.markdown'] } },
-  wait: 30, // seconds; 202 responses mean poll with client.job(id)
+  extract: { presets: ['uscraper.preset.markdown'] },
+  wait: 30, // seconds; 202 responses mean poll with client.getJob(id)
 });
 
 // iterate datasets with automatic cursor pagination
-for await (const dataset of client.listDatasets()) {
+for await (const dataset of client.iterDatasets()) {
   console.log(dataset.id, dataset.name);
 }
 ```
 
 Get an API key at [uscraper.com](https://uscraper.com/register) — the free plan
 includes 1,000 recurring monthly credits, no card required.
+
+## Extraction presets and job states
+
+Pass declarative presets directly under `extract.presets` — this is the wire
+contract:
+
+```typescript
+await client.scrape('https://example.com', {
+  extract: { presets: ['uscraper.preset.markdown'] },
+});
+```
+
+There is no nested `extract.extraction` request field; the API rejects that
+shape with a 422 validation error rather than silently ignoring it.
+
+`waitForJob()` and `isTerminal()` treat `completed`, `partial`, `failed`,
+`cancelled` and `timed_out` as terminal job states. A `timed_out` job hit its
+wall-clock budget and will never resume; retrieve any partial dataset it
+produced, or submit a narrower job.
 
 ## Error handling
 

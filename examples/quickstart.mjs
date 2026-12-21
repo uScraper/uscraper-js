@@ -4,7 +4,7 @@
  *  export USCRAPER_API_KEY=uc_...
  *  node examples/quickstart.mjs
  */
-import { Uscraper, isScrapeResult, RateLimitError } from "../dist/src/index.js";
+import { Uscraper, isScrapeResult, RateLimitError } from "../dist/index.js";
 
 const client = new Uscraper(process.env.USCRAPER_API_KEY);
 

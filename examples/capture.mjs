@@ -9,7 +9,7 @@
  *  Artifacts are retention-bounded; download promptly.
  */
 import { writeFileSync } from "node:fs";
-import { Uscraper } from "../dist/src/index.js";
+import { Uscraper } from "../dist/index.js";
 
 const client = new Uscraper(process.env.USCRAPER_API_KEY);
 

@@ -295,7 +295,7 @@ export class Uscraper {
     const deadline = Date.now() + (opts.timeoutMs ?? 300_000);
     while (Date.now() < deadline) {
       const status = await this.getAiExtractionRun(run.uuid);
-      if (["completed", "partial", "failed", "cancelled"].includes(status.status)) return status;
+      if (["completed", "partial", "failed", "cancelled", "timed_out"].includes(status.status)) return status;
       await new Promise((r) => setTimeout(r, opts.pollMs ?? 3_000));
     }
     throw new Error(`AI extraction run ${run.uuid} did not finish within timeout`);

@@ -5,10 +5,14 @@ export interface JobError {
   message: string;
 }
 
+/** Extraction job lifecycle states. `timed_out` is a real terminal state:
+ *  the job hit its wall-clock budget and will never resume. */
+export type JobStatus = "queued" | "running" | "completed" | "partial" | "failed" | "cancelled" | "timed_out";
+
 export interface Job {
   id: string;
   type: "scrape_urls" | "crawl_site" | "map_site";
-  status: "queued" | "running" | "completed" | "partial" | "failed" | "cancelled";
+  status: JobStatus;
   created_at?: string | null;
   started_at?: string | null;
   finished_at?: string | null;
@@ -79,6 +83,10 @@ export interface ScrapeOptions {
     emails?: boolean;
     phones?: boolean;
     fields?: { name: string; type: "css" | "css_attr" | "meta" | "regex"; selector: string; attribute?: string }[];
+    /** declarative extraction presets, e.g. "uscraper.preset.markdown" — passed
+     *  directly under extract (never nested in an "extraction" key) */
+    presets?: string[];
+    advanced?: Record<string, unknown>;
   };
   wait?: number;
   idempotencyKey?: string;
@@ -118,11 +126,13 @@ export function isScrapeResult(r: ScrapeResponse): r is ScrapeResult {
   return "records" in r;
 }
 
+const TERMINAL_JOB_STATUSES: readonly JobStatus[] = ["completed", "partial", "failed", "cancelled", "timed_out"];
+
 export function isTerminal(job: Job): boolean {
-  return ["completed", "partial", "failed", "cancelled"].includes(job.status);
+  return TERMINAL_JOB_STATUSES.includes(job.status);
 }
 
-/** Browser capture options — mirrors the capture contract exactly. */
+/** Browser capture options (US6-D) — mirrors the capture contract exactly. */
 export interface CaptureOptions {
   screenshot?: {
     full_page?: boolean;

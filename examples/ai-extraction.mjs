@@ -1,9 +1,10 @@
 /** AI extraction quickstart — natural-language structured data.
  *
+ *   cd sdks/typescript && npm install && npm run build
  *   export USCRAPER_API_KEY=uc_...
- *   node ai-extraction.mjs
+ *   node examples/ai-extraction.mjs
  */
-import { Uscraper } from "../src/index.js";
+import { Uscraper } from "../dist/index.js";
 
 const client = new Uscraper(process.env.USCRAPER_API_KEY);
 
@@ -25,7 +26,7 @@ const deadline = Date.now() + 300_000;
 let status;
 while (Date.now() < deadline) {
   status = await client.getAiExtractionRun(run.uuid);
-  if (["completed", "partial", "failed", "cancelled"].includes(status.status)) break;
+  if (["completed", "partial", "failed", "cancelled", "timed_out"].includes(status.status)) break;
   await new Promise((r) => setTimeout(r, 3000));
 }
 

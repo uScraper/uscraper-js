@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer, type Server } from "http";
 import { Uscraper } from "../src/index.js";
-import { RateLimitError, AuthenticationError, InsufficientCreditsError, UnsupportedCapabilityError, isScrapeResult } from "../src/index.js";
+import { RateLimitError, AuthenticationError, InsufficientCreditsError, UnsupportedCapabilityError, isScrapeResult, isTerminal } from "../src/index.js";
 
 type Handler = (body: any) => [number, any, Record<string, string>?];
 let routes: Record<string, Handler> = {};
@@ -106,4 +106,49 @@ test("waitForJob resolves terminal", async () => {
   };
   const job = await client().waitForJob("j1", { timeoutMs: 5000, pollMs: 20 });
   assert.equal(job.status, "completed");
+});
+
+test("waitForJob treats timed_out as terminal", async () => {
+  routes["GET /jobs/j-timeout"] = () => [
+    200,
+    { id: "j-timeout", type: "scrape_urls", status: "timed_out", pages_succeeded: 0, pages_failed: 1, credits_charged: 0 },
+  ];
+  const job = await client().waitForJob("j-timeout", { timeoutMs: 1000, pollMs: 10 });
+  assert.equal(job.status, "timed_out");
+  assert.ok(isTerminal(job));
+});
+
+test("scrape serializes presets flat under extract — never nested extraction", async () => {
+  routes["POST /scrape"] = (body) => {
+    assert.deepEqual(body.extract, { presets: ["uscraper.preset.markdown"] });
+    assert.equal(Object.hasOwn(body.extract, "extraction"), false);
+    return [202, { id: "j1", type: "scrape_urls", status: "queued", pages_succeeded: 0, pages_failed: 0, credits_charged: 0 }];
+  };
+  const result = await client().scrape("https://example.com/", {
+    extract: { presets: ["uscraper.preset.markdown"] },
+    wait: 0,
+  });
+  assert.equal((result as any).status, "queued");
+});
+
+test("crawl serializes presets flat under extract — never nested extraction", async () => {
+  routes["POST /crawl"] = (body) => {
+    assert.deepEqual(body.extract, { presets: ["uscraper.preset.markdown"] });
+    assert.equal(Object.hasOwn(body.extract, "extraction"), false);
+    return [202, { id: "j-crawl", type: "crawl_site", status: "queued", pages_succeeded: 0, pages_failed: 0, credits_charged: 0 }];
+  };
+  const job = await client().crawl("https://example.com/", {
+    extract: { presets: ["uscraper.preset.markdown"] },
+  });
+  assert.equal(job.status, "queued");
+});
+
+test("extractWithAi stops polling on timed_out", async () => {
+  routes["POST /ai-extraction/plans"] = () => [200, { uuid: "p1", status: "validated", plan: { fields: [] } }];
+  routes["POST /ai-extraction/plans/p1/confirm"] = () => [200, { uuid: "p1", status: "confirmed" }];
+  routes["POST /ai-extraction/plans/p1/runs"] = () => [202, { uuid: "r1", status: "queued" }];
+  routes["GET /ai-extraction/runs/r1"] = () => [200, { uuid: "r1", status: "timed_out" }];
+
+  const run = await client().extractWithAi("extract titles", ["https://example.com/"], { timeoutMs: 1000, pollMs: 5 });
+  assert.equal(run.status, "timed_out");
 });
