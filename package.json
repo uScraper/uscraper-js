@@ -1,7 +1,7 @@
 {
   "name": "uscraper",
   "version": "0.2.2",
-  "description": "Official TypeScript/JavaScript SDK for the uScraper web extraction API",
+  "description": "Official TypeScript/JavaScript SDK for uScraper web data extraction, crawling, research, and dataset APIs",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,6 +17,17 @@
     "prepublishOnly": "rm -rf dist dist-test && tsc"
   },
   "license": "MIT",
+  "author": {
+    "name": "uScraper",
+    "email": "support@uscraper.com",
+    "url": "https://uscraper.com"
+  },
+  "maintainers": [
+    {
+      "name": "uScraper",
+      "email": "support@uscraper.com"
+    }
+  ],
   "private": false,
   "engines": {
     "node": ">=18"
@@ -27,11 +38,14 @@
   },
   "keywords": [
     "web-scraping",
-    "extraction",
-    "uscraper",
+    "data-extraction",
+    "crawling",
+    "markdown",
     "rag",
     "llm",
-    "markdown"
+    "ecommerce",
+    "research-automation",
+    "uscraper"
   ],
   "repository": {
     "type": "git",
@@ -45,7 +59,7 @@
     "LICENSE",
     "README.md"
   ],
-  "homepage": "https://uscraper.com/",
+  "homepage": "https://uscraper.com",
   "bugs": {
     "url": "https://github.com/uscraper/uscraper-js/issues"
   }

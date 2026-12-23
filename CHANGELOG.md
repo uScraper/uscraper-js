@@ -15,6 +15,10 @@
   paths, and document the terminal-state contract.
 - Added mock-transport contract tests proving scrape and crawl serialize
   presets flat under `extract` and never emit nested `extract.extraction`.
+- Package metadata now uses the official brand identity — author/maintainer
+  `uScraper <support@uscraper.com>`, homepage `https://uscraper.com`, and
+  accurate discovery keywords. README onboarding links install, API-key
+  creation in the developer portal, first extraction, and documentation.
 
 ### Compatibility
 
