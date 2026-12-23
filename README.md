@@ -4,6 +4,9 @@ Official zero-dependency SDK for the [uScraper](https://uscraper.com) web data
 platform: extraction, crawling, research and dataset operations with structured
 errors and honest credit metering.
 
+
+> **Module format**: this package is **ESM-only** (`import`/`export` — the modern TypeScript/JavaScript standard). CommonJS `require()` is not supported in this release. TypeScript type definitions provide compile-time guidance for request shapes; **server-side validation is authoritative** — unsupported extraction request shapes are rejected with a `422` validation response, never silently ignored.
+
 ## Install
 
 ```bash
